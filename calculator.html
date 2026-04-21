@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Tip calculator app</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-teal-100 h-100vh w-100vw overflow-hidden flex justify-center
+items-center font-Mono">
+<div class="bg-white w-800px h-450px rounded-2xl p-10 flex gap-10 shadow-xl">
+    <div class="w-50% h-full flex flex-col justify-between">
+        <div>
+            <h4 class="font-bold text-teal-700 mb-2">Bill</h4>
+            <div class="relative">
+                <input 
+                type="number"
+                id="bill-input"
+                placeholder="0"
+                step="0.01"
+                class="w-full bg-gray-100 py-2 px-4 rounded-lg text-right text-teal-900
+                font-bold text-2xl outline-none focus:ring-2
+                focus:ring-teal-500 transition-all appearance-none
+                bg-[url('images/icon-dollar.svg')] bg-no-repeat bg-[position:15px_center]"/>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <h4 class="font-bold text-teal-700 mb-4 mt-6">Select Tip %</h4>
+        <div class="grid grid-cols-3 gap-4" id="tip-grid">
+            <button class="tip-btn bg-teal-900
+            text-white py-2 rounded-md font-bold text-xl hover:
+            bg-teal-300 hover:text-teal-900 transition-colors"
+            data-percent="5">5%</button>
+
+            <button class="tip-btn bg-teal-900
+            text-white py-2 rounded-md font-bold text-xl hover:
+            bg-teal-300 hover:text-teal-900 transition-colors"
+            data-percent="10">10%</button>
+
+            <button class="tip-btn bg-teal-900
+            text-white py-2 rounded-md font-bold text-xl hover:
+            bg-teal-300 hover:text-teal-900 transition-colors"
+            data-percent="15">15%</button>
+
+            <button class="tip-btn bg-teal-900
+            text-white py-2 rounded-md font-bold text-xl hover:
+            bg-teal-300 hover:text-teal-900 transition-colors"
+            data-percent="25">25%</button>
+
+            <button class="tip-btn bg-teal-900
+            text-white py-2 rounded-md font-bold text-xl hover:
+            bg-teal-300 hover:text-teal-900 transition-colors"
+            data-percent="50">50%</button>
+            <input 
+            type="number"
+            id="custom-tip"
+            placeholder="Custom"
+            class="bg-gray-100 rounded-md text-right px-2 font-bold text-teal-900
+            outline-none focus:ring-2 focus:ring-teal-500"/>
+            
+
+        </div>
+    </div>
+
+    <div class="flex justify-between">
+        <h4 class="font-bold text-teal-700 mb-2">Number of People</h4>
+        <span id="error-msg"
+        class="text-red-500 font-bold text-sm hidden">Can't be zero</span>
+    </div>
+    <input type="number"
+    id="people-input"
+    placeholder="0"
+    class="w-full bg-gray-100 py-2 px-4 rounded-lg text-right text-teal-900
+    font-bold text-2xl outline-none focus:ring-2 focus:ring-teal-500 transition-all
+    appearance-none bg-[url('images/icon-person.svg')] bg-no-repeat bg-[position:15px_center]"/>
+    </div>
+</div>
+
+<div class="w-50% h-full bg-teal-900 rounded-2xl p-10 flex flex-col 
+justify-between">
+<div class="flex flex-col gap-10 mt-4">
+    <div class="flex justify-between items-center">
+        <div>
+            <p class="text-white font-bold text-sm">Tip Amount</p>
+            <p class="text-teal-500 text-xs font-bold">person</p>
+
+        </div>
+        <div id="tip-per-person" class="text-teal-400 text-5xl font-bold">
+            $0.00
+        </div>
+    </div>
+</div>
+<button
+id="reset-btn"
+class="w-full bg-teal-400 text-teal-900 font-bold py-3 rounded-md uppercase
+hover:bg-teal-200 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+disabled>Reset</button>
+
+</div>
+
+
+</div>
+
+<script>
+    const billnput=document.getElementById("bill-input");
+    const peoplenput=document.getElementById("people-input");
+    const tipButtons=document.querySelectorAll(".tip-btn");
+    const customTip=document.getElementById("custom-tip");
+    const tipResult=document.getElementById("tip-per-person");
+    const totalResult=document.getElementById("total-per-person");
+    const resetBtn=document.getElementById("reset-btn");
+    const errorMsg=document.getElementById("error-msg");
+
+    let billValue=0;
+    let tipPercent=0;
+    let peopleCount=0;
+
+    function calculate(){
+        if (billValue>0&& peopleCount>0){
+            const totalTip =billValue*(tipPercent/100);
+            const tipPerPerson=totalTip /peopleCount;
+            const totalPerPerson=(billValue + totalTip )/peopleCount;
+
+            tipResult.innerText=$$
+        }
+    }
+
+
+</script>
+
+
+
+
+</body>
